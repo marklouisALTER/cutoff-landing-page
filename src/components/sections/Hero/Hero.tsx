@@ -54,13 +54,16 @@ export default function Hero() {
             <ButtonLink href={SITE.facebook} external icon="messenger" variant="light" size="lg">
               {CTA.primary}
             </ButtonLink>
-            <ButtonLink href="#tour" variant="ghost-light" size="lg">
-              {CTA.secondary}
+            <ButtonLink href={SITE.apk} download icon="android" variant="ghost-light" size="lg">
+              {CTA.download}
             </ButtonLink>
           </div>
           <p className={`${styles.note} ${styles.enter}`} style={step(4)}>
             <Icon name="lock" size={16} />
             {HERO.note}
+          </p>
+          <p className={`${styles.meta} ${styles.enter}`} style={step(5)}>
+            {SITE.apkMeta}
           </p>
         </div>
 

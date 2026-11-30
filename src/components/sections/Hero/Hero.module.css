@@ -107,6 +107,12 @@
   color: var(--on-brand-2);
 }
 
+.meta {
+  margin-top: calc(var(--s-3) * -1);
+  font-size: 13px;
+  color: rgb(205 232 224 / 0.8);
+}
+
 /* ── 3D stage. Built in cqw: 1000 design px = 100cqw, so the scene scales as one piece. ── */
 .scene {
   container-type: inline-size;

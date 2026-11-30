@@ -13,7 +13,7 @@ export function SiteFooter() {
           <a href="#top" aria-label="Cutoff, back to top" className={styles.home}>
             <Logo />
           </a>
-          <p className={styles.tag}>A salary cutoff tracker for the 15th and 30th. Android preview in development.</p>
+          <p className={styles.tag}>A salary cutoff tracker for the 15th and 30th. Android preview available.</p>
         </div>
         <nav aria-label="Footer" className={styles.cols}>
           <div>

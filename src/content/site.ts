@@ -9,6 +9,14 @@ export const SITE = {
   description:
     "Cutoff shows what came in, what went out and what you can still spend before payday. Free, offline, Android first.",
   facebook: "https://www.facebook.com/profile.php?id=61596597945998",
+  /**
+   * Android preview APK (EAS build fff211f4, profile "preview", v1.0.0). Expo serves it with
+   * Content-Disposition: attachment, so a tap downloads it straight away.
+   * Expo's internal-build artifacts expire (this one on 2026-12-13): swap in the next build's URL,
+   * or a permanent copy (e.g. a GitHub release asset), before then.
+   */
+  apk: "https://expo.dev/artifacts/eas/Ls58E9qIqocxVPmXK6pLUj6JsoyzbQlLn5klGiTpLCc.apk",
+  apkMeta: "APK · 136 MB · v1.0.0 preview",
 } as const;
 
 export const NAV = [
@@ -21,7 +29,7 @@ export const NAV = [
 export const CTA = {
   primary: "Message us on Facebook",
   primaryShort: "Message us",
-  secondary: "Take the tour",
+  download: "Download for Android",
 } as const;
 
 export const HERO = {
@@ -192,7 +200,7 @@ export const FAQ = {
     { q: "Is Cutoff free?", a: "Yes. The preview is free to download, with no ads." },
     {
       q: "Can I download it now?",
-      a: "The Android app is still in development. Message us on Facebook and we will send you the preview build.",
+      a: "Yes, the Android preview. Tap Download for Android, open the file, and allow installs from your browser when Android asks. It is still in development, so tell us on Facebook what breaks.",
     },
     { q: "Is there an iPhone version?", a: "Not yet. Android comes first; iOS follows once the Android app is out." },
     {
@@ -207,6 +215,6 @@ export const FAQ = {
 } as const;
 
 export const CLOSING = {
-  heading: "Want the Android preview?",
-  body: "Send us a message on Facebook and we will reply with the download link.",
+  heading: "Try the Android preview.",
+  body: "Free, no account. Download it, log your next pay, and tell us on Facebook what you think.",
 } as const;

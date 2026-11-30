@@ -30,10 +30,16 @@ export default function Closing() {
             <RevealItem as="p" className={styles.body}>
               {CLOSING.body}
             </RevealItem>
-            <RevealItem>
-              <ButtonLink href={SITE.facebook} external icon="messenger" variant="light" size="lg">
-                {CTA.primary}
+            <RevealItem className={styles.actions}>
+              <ButtonLink href={SITE.apk} download icon="android" variant="light" size="lg">
+                {CTA.download}
               </ButtonLink>
+              <ButtonLink href={SITE.facebook} external icon="messenger" variant="ghost-light" size="lg">
+                {CTA.primaryShort}
+              </ButtonLink>
+            </RevealItem>
+            <RevealItem as="p" className={styles.meta}>
+              {SITE.apkMeta}
             </RevealItem>
           </Reveal>
           <m.div className={styles.device} style={reduce ? undefined : { y, rotate }}>

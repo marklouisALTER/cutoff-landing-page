@@ -47,6 +47,18 @@
   max-width: 34ch;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.meta {
+  margin-top: calc(var(--s-3) * -1);
+  font-size: 13px;
+  color: rgb(205 232 224 / 0.8);
+}
+
 .device {
   align-self: end;
   justify-self: center;
@@ -72,7 +84,19 @@
     --w: 240px;
   }
 
-  .device {
+  .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.meta {
+  margin-top: calc(var(--s-3) * -1);
+  font-size: 13px;
+  color: rgb(205 232 224 / 0.8);
+}
+
+.device {
     margin-bottom: -140px;
   }
 }
@@ -86,8 +110,8 @@
     border-radius: var(--r-lg);
   }
 
-  .copy > div,
-  .copy a {
+  .actions,
+  .actions a {
     width: 100%;
   }
 }
