@@ -26,3 +26,18 @@ NEXT_PUBLIC_SITE_URL=https://your-domain pnpm build
 - `src/components/ui` – shared pieces (button, phone frame, reveal, skeleton)
 - `src/content/site.ts` – all copy and links
 - `public/screens` – real app screens (WebP)
+
+## Releasing a new Android build
+
+The site's **Download for Android** button serves the newest GitHub release's `cutoff-android.apk`. After bumping the
+version in the app (`app.json`) and building with EAS:
+
+```bash
+pnpm release:android              # newest finished EAS Android build
+pnpm release:android <build-id>   # a specific build
+pnpm release:android --build      # run a new EAS preview build first
+pnpm release:android --dry-run    # check without uploading
+```
+
+It downloads the APK, creates the release `android-v<version>` as latest, checks the live link, and updates the
+size/version line in `src/content/site.ts` (commit and push that to update the text on the site).

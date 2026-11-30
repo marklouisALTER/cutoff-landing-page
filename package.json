@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "release:android": "bash scripts/release-android.sh"
   },
   "dependencies": {
     "motion": "^14.14.0",
