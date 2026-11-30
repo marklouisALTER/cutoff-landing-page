@@ -10,12 +10,12 @@ export const SITE = {
     "Cutoff shows what came in, what went out and what you can still spend before payday. Free, offline, Android first.",
   facebook: "https://www.facebook.com/profile.php?id=61596597945998",
   /**
-   * Android preview APK (EAS build fff211f4, profile "preview", v1.0.0). Expo serves it with
-   * Content-Disposition: attachment, so a tap downloads it straight away.
-   * Expo's internal-build artifacts expire (this one on 2026-12-13): swap in the next build's URL,
-   * or a permanent copy (e.g. a GitHub release asset), before then.
+   * Android APK, hosted as a GitHub release asset (permanent; Expo's own build links expire).
+   * "latest/download/<name>" always serves the newest non-prerelease release's file, so shipping a new
+   * build is: `gh release create android-vX.Y.Z cutoff-android.apk --latest`, with no change to this site.
+   * GitHub serves it with Content-Disposition: attachment, so a tap downloads it straight away.
    */
-  apk: "https://expo.dev/artifacts/eas/Ls58E9qIqocxVPmXK6pLUj6JsoyzbQlLn5klGiTpLCc.apk",
+  apk: "https://github.com/marklouisALTER/cutoff-landing-page/releases/latest/download/cutoff-android.apk",
   apkMeta: "APK · 136 MB · v1.0.0 preview",
 } as const;
 
