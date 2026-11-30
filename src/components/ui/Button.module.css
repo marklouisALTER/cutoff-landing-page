@@ -1,0 +1,92 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--btn-h);
+  padding: 0 var(--s-5);
+  border-radius: var(--r-pill);
+  border: 1.5px solid transparent;
+  font: 600 16px/1 var(--font-text);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.lg {
+  min-height: 60px;
+  padding: 0 var(--s-6);
+  font-size: 18px;
+}
+
+.icon {
+  flex: none;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:hover .icon {
+    transform: rotate(-8deg) scale(1.06);
+  }
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.primary {
+  background: var(--brand);
+  color: var(--surface);
+}
+
+.primary:hover {
+  background: var(--brand-pressed);
+  box-shadow: 0 10px 24px -12px rgb(15 92 78 / 0.7);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.secondary:hover {
+  border-color: var(--ink);
+}
+
+/* On the green ledger ground */
+.light {
+  background: var(--surface);
+  color: var(--brand);
+}
+
+.light:hover {
+  background: var(--brand-tint);
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.5);
+}
+
+.ghost-light {
+  background: transparent;
+  color: var(--surface);
+  border-color: rgb(255 255 255 / 0.32);
+}
+
+.ghost-light:hover {
+  border-color: rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.light:focus-visible,
+.ghost-light:focus-visible {
+  outline-color: var(--surface);
+}

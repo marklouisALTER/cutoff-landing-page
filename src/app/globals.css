@@ -1,49 +1,198 @@
+/* Cutoff web design system. Tokens mirror the app (cutoff/src/theme/tokens.ts) so the site and the
+   phone screens read as one product. Components use only these variables. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Colour: app tokens */
+  --brand: #0f5c4e;
+  --brand-pressed: #0a463b;
+  --brand-tint: #e3efeb;
+  --mint: #8fd3c3;
+  --on-brand-2: #cde8e0;
+  --ledger-top: #14775f;
+  --ledger-bottom: #082f28;
+  --ground: #f5f4ef;
+  --ground-alt: #ecebe4;
+  --surface: #ffffff;
+  --ink: #16181b;
+  --ink-2: #4f545b;
+  --ink-3: #656a71;
+  --line: rgb(22 24 27 / 0.12);
+  --line-strong: rgb(22 24 27 / 0.2);
+  --line-on-brand: rgb(255 255 255 / 0.16);
+  --focus: #0f5c4e;
+
+  /* Gradients */
+  --gradient-ledger: linear-gradient(157deg, var(--ledger-top) 7%, var(--brand) 43%, var(--ledger-bottom) 79%);
+
+  /* Type */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-text: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --t-display: clamp(42px, 4.4vw + 12px, 88px);
+  --t-h2: clamp(32px, 2.6vw + 18px, 56px);
+  --t-h3: clamp(20px, 0.5vw + 17px, 24px);
+  --t-lead: clamp(18px, 0.45vw + 15px, 22px);
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-label: 13px;
+
+  /* Space (4-point scale) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Rhythm */
+  --nav: 72px;
+  --gut: 80px;
+  --wrap: 1280px;
+  --padt: 120px;
+  --padb: 72px;
+
+  /* Shape: app radii (button 16, card 18, hero 24) */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --btn-h: 48px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(22 24 27 / 0.04), 0 12px 32px -18px rgb(22 24 27 / 0.28);
+  --shadow-phone: 0 12px 24px rgb(0 0 0 / 0.25), 0 60px 90px -10px rgb(5 31 26 / 0.55);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (max-width: 1023px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gut: 40px;
+    --padt: 104px;
   }
 }
 
-html {
-  height: 100%;
+@media (max-width: 639px) {
+  :root {
+    --nav: 60px;
+    --gut: 20px;
+    --padt: 88px;
+    --padb: 48px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--t-body);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
   margin: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+/* Shared layout primitives */
+.wrap {
+  width: min(100% - 2 * var(--gut), var(--wrap));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gut);
+  top: -100px;
+  z-index: 100;
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--r-sm);
+  font-weight: 600;
+}
+
+.skip-link:focus-visible {
+  top: var(--s-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    color-scheme: dark;
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

@@ -1,0 +1,93 @@
+.section {
+  padding: var(--s-9) 0;
+  background: var(--ground);
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  min-height: min(640px, 80svh);
+  padding: var(--s-8) var(--s-8) 0;
+  border-radius: 32px;
+  background: var(--gradient-ledger);
+  color: var(--surface);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rosette {
+  position: absolute;
+  right: -20%;
+  top: -30%;
+  width: 80%;
+  aspect-ratio: 1;
+  background: url("/brand/rosette.svg") center / contain no-repeat;
+  opacity: 0.4;
+  z-index: -1;
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+  padding-bottom: var(--s-8);
+}
+
+.title {
+  font-size: var(--t-h2);
+  max-width: 12ch;
+}
+
+.body {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--on-brand-2);
+  max-width: 34ch;
+}
+
+.device {
+  align-self: end;
+  justify-self: center;
+  margin-bottom: -90px;
+}
+
+.phone {
+  --w: 300px;
+}
+
+@media (max-width: 899px) {
+  .panel {
+    grid-template-columns: 1fr;
+    padding: var(--s-7) var(--s-5) 0;
+    min-height: 0;
+  }
+
+  .copy {
+    padding-bottom: var(--s-7);
+  }
+
+  .phone {
+    --w: 240px;
+  }
+
+  .device {
+    margin-bottom: -140px;
+  }
+}
+
+@media (max-width: 639px) {
+  .section {
+    padding: var(--s-7) 0;
+  }
+
+  .panel {
+    border-radius: var(--r-lg);
+  }
+
+  .copy > div,
+  .copy a {
+    width: 100%;
+  }
+}

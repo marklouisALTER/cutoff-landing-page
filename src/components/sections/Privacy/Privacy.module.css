@@ -1,0 +1,101 @@
+.section {
+  position: relative;
+  padding: var(--padt) 0 var(--padb);
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background: #0b1714;
+  color: var(--surface);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: auto -20% -60% auto;
+  width: 90vw;
+  aspect-ratio: 1;
+  background: url("/brand/rosette.svg") center / contain no-repeat;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.inner {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  font-size: var(--t-h3);
+  letter-spacing: -0.02em;
+  color: var(--mint);
+}
+
+.lock {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgb(143 211 195 / 0.14);
+}
+
+.statement {
+  font: 600 clamp(28px, 2.9vw + 14px, 60px) / 1.12 var(--font-display);
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+}
+
+.word {
+  display: inline-block;
+  margin-right: 0.25em;
+}
+
+.facts {
+  list-style: none;
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5);
+  border-top: 1px solid var(--line-on-brand);
+}
+
+.fact {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-5);
+}
+
+.factIcon {
+  color: var(--mint);
+}
+
+.factTitle {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.factBody {
+  color: #b7c6c1;
+}
+
+@media (max-width: 767px) {
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .fact + .fact {
+    border-top: 1px solid var(--line-on-brand);
+  }
+
+  .fact {
+    padding-block: var(--s-5);
+  }
+}

@@ -1,0 +1,39 @@
+.head {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-8);
+}
+
+.title {
+  font-size: var(--t-h2);
+  max-width: 16ch;
+}
+
+.sub {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.light .title {
+  color: var(--surface);
+}
+
+.light .sub {
+  color: var(--on-brand-2);
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr minmax(0, 40ch);
+    align-items: end;
+    gap: var(--s-7);
+  }
+}
+
+@media (max-width: 639px) {
+  .head {
+    margin-bottom: var(--s-6);
+  }
+}

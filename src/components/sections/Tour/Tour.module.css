@@ -1,0 +1,325 @@
+/* One screen per step; the stage sticks under the header while the steps scroll past. */
+.tour {
+  --step-p: 0;
+  position: relative;
+  height: calc(var(--steps) * 90svh + 10svh);
+  background: var(--ground);
+}
+
+.sticky {
+  position: sticky;
+  top: var(--nav);
+  height: calc(100svh - var(--nav));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--s-8);
+  align-items: center;
+}
+
+.title {
+  font-size: var(--t-h2);
+  max-width: 14ch;
+}
+
+.sub {
+  margin-top: var(--s-3);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.steps {
+  list-style: none;
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  max-width: 560px;
+}
+
+.step {
+  border-top: 1px solid var(--line);
+}
+
+.stepHead {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  position: relative;
+  background: none;
+  border: 0;
+  color: var(--ink-3);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.stepHead:hover {
+  color: var(--ink);
+}
+
+.stepNum {
+  font: 600 13px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepKicker {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* The progress line sits on the step's top rule. */
+.stepTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  overflow: hidden;
+}
+
+.stepFill {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.stepPast .stepFill {
+  transform: scaleX(1);
+}
+
+.stepOn .stepFill {
+  transform: scaleX(var(--step-p));
+}
+
+.stepOn .stepHead {
+  color: var(--brand);
+}
+
+/* The active step opens; the others collapse to their heads (still read by screen readers). */
+.stepBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--ease-out), opacity 300ms var(--ease-out);
+  opacity: 0;
+}
+
+.stepBody > div {
+  overflow: hidden;
+}
+
+.stepOn .stepBody {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.stepTitle {
+  font-size: var(--t-h3);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  padding-top: var(--s-1);
+}
+
+.stepText {
+  margin-top: var(--s-3);
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+
+.points {
+  list-style: none;
+  margin: var(--s-4) 0 var(--s-5);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 var(--s-3) 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--brand-tint);
+  color: var(--brand-pressed);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+/* ── Device ── */
+.device {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.halo {
+  position: absolute;
+  width: 118%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--brand-tint) 0%, var(--brand-tint) 44%, rgb(227 239 235 / 0) 45%),
+    radial-gradient(circle, rgb(143 211 195 / 0.5) 0%, rgb(143 211 195 / 0) 66%);
+}
+
+.phone {
+  --w: min(340px, calc((100svh - var(--nav)) * 0.4));
+  --phone-shadow: 0 12px 24px rgb(0 0 0 / 0.16), 0 48px 80px -24px rgb(15 92 78 / 0.45);
+}
+
+.screen {
+  opacity: 0;
+  transform: translateY(6%) scale(0.98);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+
+.screenPast {
+  transform: translateY(-6%) scale(0.98);
+}
+
+.screenOn {
+  opacity: 1;
+  transform: none;
+}
+
+.chip {
+  position: absolute;
+  left: max(-12%, -60px);
+  top: 22%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.chipAlt {
+  left: auto;
+  right: max(-12%, -60px);
+  top: 62%;
+}
+
+.chipDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.counter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font: 600 15px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.counterOf {
+  color: var(--ink-3);
+}
+
+/* Tablet and phone: phone on top, the active step under it. */
+@media (max-width: 899px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+    align-content: start;
+    padding-top: var(--s-5);
+    height: 100%;
+  }
+
+  .copy {
+    order: 2;
+  }
+
+  .title {
+    font-size: clamp(26px, 6vw, 40px);
+  }
+
+  .sub {
+    display: none;
+  }
+
+  .steps {
+    margin-top: var(--s-3);
+  }
+
+  .step:not(.stepOn) {
+    display: none;
+  }
+
+  .stepHead {
+    min-height: 40px;
+  }
+
+  .device {
+    order: 1;
+  }
+
+  .phone {
+    --w: min(300px, calc((100svh - var(--nav)) * 0.23));
+  }
+
+  .counter {
+    right: 0;
+    bottom: auto;
+    top: 0;
+  }
+
+  .halo {
+    width: 90%;
+  }
+
+  .chip {
+    left: 0;
+    top: 30%;
+    font-size: 14px;
+  }
+
+  .chipAlt {
+    left: auto;
+    right: 0;
+    top: 60%;
+  }
+
+  .points {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .stepText {
+    font-size: 15px;
+  }
+
+  .chip,
+  .chipAlt {
+    left: 0;
+    right: auto;
+    top: auto;
+    bottom: 8%;
+  }
+}

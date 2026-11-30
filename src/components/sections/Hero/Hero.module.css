@@ -1,0 +1,321 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: var(--nav);
+  background: var(--gradient-ledger);
+  color: var(--surface);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.rosette {
+  position: absolute;
+  top: -24%;
+  left: 51%;
+  width: 78vw;
+  aspect-ratio: 1;
+  background: url("/brand/rosette.svg") center / contain no-repeat;
+  opacity: 0.35;
+  animation: spin 200s linear infinite;
+}
+
+.glow {
+  position: absolute;
+  top: -1%;
+  left: 52%;
+  width: 57vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(143 211 195 / 0.32) 0%, rgb(143 211 195 / 0) 70%);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-6);
+  min-height: calc(100svh - var(--nav));
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+  padding-block: var(--s-8);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 var(--s-4) 0 14px;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.12);
+  color: var(--on-brand-2);
+  font-size: 15px;
+  font-weight: 500;
+  word-spacing: 0.1em;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 0 rgb(143 211 195 / 0.6);
+  animation: ping 2.4s var(--ease-out) infinite;
+}
+
+.title {
+  font-size: var(--t-display);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  max-width: 12ch;
+}
+
+.mint {
+  color: var(--mint);
+}
+
+.sub {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--on-brand-2);
+  max-width: 34ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-small);
+  color: var(--on-brand-2);
+}
+
+/* ── 3D stage. Built in cqw: 1000 design px = 100cqw, so the scene scales as one piece. ── */
+.scene {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  justify-self: end;
+  aspect-ratio: 1000 / 1000;
+  perspective: 260cqw;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(10deg) rotateY(-22deg);
+}
+
+.slot {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.phone {
+  --w: 38cqw;
+}
+
+.slotLeft {
+  left: 4cqw;
+  top: 15cqw;
+  transform: translateZ(-16cqw) rotateY(10deg);
+}
+
+.slotRight {
+  left: 60cqw;
+  top: 15cqw;
+  transform: translateZ(-16cqw) rotateY(-10deg);
+}
+
+.slotCenter {
+  left: 31cqw;
+  top: 10cqw;
+  transform: translateZ(6cqw);
+}
+
+.chipLeft {
+  left: 10cqw;
+  top: 76cqw;
+  transform: translateZ(26cqw);
+}
+
+.chipRight {
+  left: 62cqw;
+  top: 24cqw;
+  transform: translateZ(30cqw);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 1.6cqw 2.4cqw 1.6cqw 1.8cqw;
+  border-radius: 2.2cqw;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2.4cqw 4cqw -1.2cqw rgb(5 38 31 / 0.35);
+  white-space: nowrap;
+}
+
+.chipIcon {
+  display: grid;
+  place-items: center;
+  width: 4.8cqw;
+  height: 4.8cqw;
+  border-radius: 1.5cqw;
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+.chipIcon svg {
+  width: 2.6cqw;
+  height: 2.6cqw;
+}
+
+.chipIconPink {
+  background: #fce4ef;
+  color: #a3195b;
+}
+
+.chipText {
+  display: grid;
+  gap: 0.2cqw;
+  line-height: 1.15;
+}
+
+.chipLabel {
+  font-size: max(11px, 1.6cqw);
+  color: var(--ink-2);
+}
+
+.chipValue {
+  font: 700 max(16px, 3cqw) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.chipName {
+  font-size: max(14px, 2.2cqw);
+  font-weight: 600;
+}
+
+.radio {
+  width: 2.8cqw;
+  height: 2.8cqw;
+  border-radius: 50%;
+  border: 0.8cqw solid var(--brand);
+  margin-left: 0.6cqw;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes ping {
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgb(143 211 195 / 0);
+  }
+}
+
+/* Tablet and phone: copy first, the stage bleeds off the bottom of the first screen. */
+@media (max-width: 899px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: 0;
+  }
+
+  .copy {
+    padding-block: var(--s-7) 0;
+  }
+
+  .scene {
+    justify-self: center;
+    max-width: 620px;
+    margin-bottom: -18%;
+  }
+
+  .rosette {
+    width: 150vw;
+    left: 10%;
+    top: auto;
+    bottom: -40vw;
+  }
+
+  .glow {
+    width: 110vw;
+    left: 0;
+    top: 40%;
+  }
+}
+
+@media (max-width: 639px) {
+  .br {
+    display: none;
+  }
+
+  .title {
+    max-width: none;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .actions > a {
+    width: 100%;
+  }
+
+  .scene {
+    width: 118%;
+    max-width: none;
+    margin-inline: -9%;
+  }
+}
+
+/* Load entrance in CSS: paints with the HTML, never waits for hydration. --d is the order step. */
+.enter {
+  animation: enter 700ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 80ms + 60ms);
+}
+
+.rise {
+  animation: rise 800ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 120ms);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12cqw);
+  }
+}

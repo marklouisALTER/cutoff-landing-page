@@ -1,0 +1,265 @@
+.section {
+  padding: var(--padt) 0 var(--s-9);
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.track {
+  position: relative;
+}
+
+.rule {
+  position: absolute;
+  left: 28px;
+  right: 0;
+  top: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand), var(--mint));
+  transform-origin: left;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--brand);
+  color: var(--surface);
+  box-shadow: 0 0 0 8px var(--surface);
+  margin-bottom: var(--s-4);
+}
+
+.num {
+  font: 600 13px/1 var(--font-display);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-size: var(--t-h3);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.body {
+  color: var(--ink-2);
+  max-width: 30ch;
+}
+
+.chips,
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chipOn {
+  border-color: var(--brand);
+  background: var(--brand-tint);
+  color: var(--brand-pressed);
+  font-weight: 600;
+}
+
+.chip i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.swatchLedger {
+  background: var(--brand);
+}
+
+.swatchBlue {
+  background: #1f6fe0;
+}
+
+.swatchSand {
+  background: #c8a25a;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.spent {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.income {
+  background: var(--brand-tint);
+  color: var(--brand-pressed);
+}
+
+.lend {
+  background: #fdebd6;
+  color: #7a4108;
+}
+
+.save {
+  background: #e4e8fb;
+  color: #2c3f9e;
+}
+
+.ruleV {
+  display: none;
+  position: absolute;
+  left: 27px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--brand), var(--mint));
+  transform-origin: top;
+}
+
+@media (max-width: 767px) {
+  .rule {
+    display: none;
+  }
+
+  .chips,
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chipOn {
+  border-color: var(--brand);
+  background: var(--brand-tint);
+  color: var(--brand-pressed);
+  font-weight: 600;
+}
+
+.chip i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.swatchLedger {
+  background: var(--brand);
+}
+
+.swatchBlue {
+  background: #1f6fe0;
+}
+
+.swatchSand {
+  background: #c8a25a;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.spent {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.income {
+  background: var(--brand-tint);
+  color: var(--brand-pressed);
+}
+
+.lend {
+  background: #fdebd6;
+  color: #7a4108;
+}
+
+.save {
+  background: #e4e8fb;
+  color: #2c3f9e;
+}
+
+.ruleV {
+    display: block;
+  }
+
+  .list {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+
+  .item {
+    grid-template-columns: 56px 1fr;
+    column-gap: var(--s-4);
+    row-gap: 2px;
+  }
+
+  .badge {
+    grid-row: span 4;
+    margin-bottom: 0;
+  }
+
+  /* Number, title, text and the chips all sit in the text column, beside the icon. */
+  .item > :not(.badge) {
+    grid-column: 2;
+  }
+
+  .chips,
+  .tiles {
+    margin-top: var(--s-3);
+  }
+}

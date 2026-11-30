@@ -1,0 +1,431 @@
+.section {
+  padding: var(--padt) 0 var(--padb);
+  background: var(--ground);
+}
+
+.bento {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(300px, auto);
+  gap: var(--s-5);
+}
+
+.card_schedule {
+  grid-row: span 2;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition:
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.visual {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--s-5);
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--surface) 0%, transparent 60%),
+    var(--ground-alt);
+  min-height: 200px;
+}
+
+.text {
+  padding: var(--s-5);
+}
+
+.cardTitle {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cardBody {
+  margin-top: var(--s-2);
+  color: var(--ink-2);
+}
+
+/* ── Calendar ── */
+.cal {
+  width: min(100%, 360px);
+  padding: var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.calHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--s-4);
+  font: 700 17px/1.2 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.calTag {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--brand-tint);
+  color: var(--brand-pressed);
+  font: 500 13px/1.4 var(--font-text);
+}
+
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.calWeek {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  padding-bottom: 4px;
+}
+
+.calDay {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.calToday {
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.calPay {
+  background: var(--brand);
+  color: var(--surface);
+  font-weight: 700;
+  animation: pay-pulse 3.2s var(--ease-out) infinite;
+}
+
+.calMoved {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: rgb(193 73 46 / 0.8);
+  text-decoration-thickness: 1.5px;
+}
+
+@keyframes pay-pulse {
+  0%,
+  60%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(15 92 78 / 0.35);
+  }
+
+  30% {
+    box-shadow: 0 0 0 6px rgb(15 92 78 / 0);
+  }
+}
+
+/* ── Accounts: stacked cards, fan out on hover ── */
+.accounts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  width: min(100%, 290px);
+  padding-block: 52px;
+}
+
+.acct {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--s-3);
+  padding: var(--s-4) var(--s-4);
+  border-radius: var(--r-md);
+  box-shadow: 0 10px 24px -14px rgb(22 24 27 / 0.4);
+  transition: transform 450ms var(--ease-out);
+}
+
+.acct:nth-child(1) {
+  transform: translateY(-50px) rotate(-2.5deg);
+  z-index: 1;
+}
+
+.acct:nth-child(2) {
+  transform: translateY(0) rotate(1.5deg);
+  z-index: 2;
+}
+
+.acct:nth-child(3) {
+  transform: translateY(50px) rotate(1deg);
+  z-index: 3;
+}
+
+.card:hover .acct:nth-child(1) {
+  transform: translateY(-62px) rotate(-4deg);
+}
+
+.card:hover .acct:nth-child(3) {
+  transform: translateY(62px) rotate(2deg);
+}
+
+.acct_ledger {
+  background: linear-gradient(140deg, var(--ledger-top), var(--ledger-bottom));
+  color: var(--surface);
+}
+
+.acct_capiz {
+  background: linear-gradient(140deg, #fbfaf6, #e8efe9);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.acct_plain {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.acctName {
+  font-weight: 600;
+}
+
+.acctKind {
+  grid-column: 1;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.acctAmt {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  font: 700 18px/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* ── Rows (owed, bills) ── */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: var(--s-2) var(--s-4);
+  width: min(100%, 340px);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 56px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-tint);
+  color: var(--brand-pressed);
+  font: 700 14px/1 var(--font-display);
+}
+
+.row:nth-child(2) .avatar {
+  background: #fdebd6;
+  color: #8a4a0b;
+}
+
+.row:nth-child(3) .avatar {
+  background: #e4e8fb;
+  color: #2c3f9e;
+}
+
+.rowText {
+  display: grid;
+  line-height: 1.3;
+}
+
+.rowName {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.rowNote {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.late {
+  color: #b3401f;
+}
+
+.due {
+  color: #8a5a00;
+  font-weight: 500;
+}
+
+.rowAmt {
+  font: 600 15px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowDone {
+  color: var(--ink-3);
+}
+
+.billIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #fdf0d3;
+  color: #8a5a00;
+}
+
+.billPaid {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+/* ── Hide amounts: a 4s loop between the number and the dots ── */
+.hide {
+  display: grid;
+  gap: var(--s-2);
+  width: min(100%, 300px);
+  padding: var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--gradient-ledger);
+  color: var(--surface);
+  box-shadow: 0 18px 36px -20px rgb(8 47 40 / 0.8);
+}
+
+.hideLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--on-brand-2);
+}
+
+.hideSwap {
+  display: grid;
+  height: 48px;
+  overflow: hidden;
+}
+
+.hideShown,
+.hideDots {
+  grid-area: 1 / 1;
+  font: 700 40px/48px var(--font-display);
+  letter-spacing: -0.03em;
+  animation: swap 4s var(--ease-out) infinite;
+}
+
+.hideShown small {
+  font-size: 22px;
+  opacity: 0.75;
+}
+
+.hideDots {
+  animation-name: swap-in;
+  letter-spacing: 0.02em;
+}
+
+.card:hover .hideShown,
+.card:hover .hideDots {
+  animation-play-state: paused;
+}
+
+@keyframes swap {
+  0%,
+  42% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50%,
+  92% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes swap-in {
+  0%,
+  42% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  50%,
+  92% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card_schedule {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 639px) {
+  .bento {
+    grid-template-columns: 1fr;
+    gap: var(--s-3);
+  }
+
+  .card_schedule {
+    grid-column: auto;
+  }
+
+  .visual {
+    min-height: 0;
+    padding: var(--s-6) var(--s-4);
+  }
+
+}

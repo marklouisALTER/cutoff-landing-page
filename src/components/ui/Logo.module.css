@@ -1,0 +1,40 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mark {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+.name {
+  font: 700 22px/1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.ink .tile {
+  fill: var(--brand);
+}
+
+.ink .barTop {
+  fill: var(--surface);
+}
+
+.ink .name {
+  color: var(--ink);
+}
+
+.light .tile {
+  fill: var(--surface);
+}
+
+.light .barTop {
+  fill: var(--brand);
+}
+
+.light .name {
+  color: var(--surface);
+}
