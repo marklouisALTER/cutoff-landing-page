@@ -13,7 +13,7 @@ pnpm build   # static site in out/
 pnpm lint
 ```
 
-Set the live domain for share images when building for deploy:
+Live at https://cutoff-landing-page.vercel.app (the default base for share images). For a custom domain later:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain pnpm build

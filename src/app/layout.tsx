@@ -23,11 +23,13 @@ export const metadata: Metadata = {
   title: SITE.title,
   description: SITE.description,
   applicationName: SITE.name,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     title: SITE.title,
     description: SITE.description,
     siteName: SITE.name,
+    url: "/",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Cutoff: know what’s left until the next sweldo." }],
   },
   twitter: {

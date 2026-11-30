@@ -3,8 +3,8 @@
 
 export const SITE = {
   name: "Cutoff",
-  // Absolute base for share images (og:image). Set NEXT_PUBLIC_SITE_URL to the live domain when building for deploy.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:4420",
+  // Absolute base for share images (og:image). NEXT_PUBLIC_SITE_URL overrides it (e.g. a custom domain later).
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://cutoff-landing-page.vercel.app",
   title: "Cutoff: a salary cutoff tracker for the 15th and 30th",
   description:
     "Cutoff shows what came in, what went out and what you can still spend before payday. Free, offline, Android first.",
